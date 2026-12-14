@@ -477,3 +477,13 @@ Before deploying:
 This project is an educational Prime Video-inspired implementation. It is not affiliated with Amazon and does not include Amazon's proprietary source code, infrastructure, trademarks, or copyrighted media.
 
 Only upload and distribute media for which you have the necessary rights or permission.
+
+## Project scope and engineering notes
+
+> **Project focus:** Django streaming-catalogue application inspired by a commercial video-on-demand interface.
+
+This is an educational clone, not an Amazon service. Media hosting, account security and production deployment require separately configured services.
+
+### Verification status
+
+Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
