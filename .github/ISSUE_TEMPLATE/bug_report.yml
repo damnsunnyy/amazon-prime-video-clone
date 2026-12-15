@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible streaming app issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include account passwords, session cookies, personal data, or uploaded media."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Observed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Authentication
+        - Catalog and search
+        - Watchlist
+        - Ratings and history
+        - Playback
+        - Admin and uploads
+    validations:
+      required: true

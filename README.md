@@ -1,5 +1,7 @@
 # Prime Video Clone
 
+[![Django CI](https://github.com/damnsunnyy/amazon-prime-video-clone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/amazon-prime-video-clone/actions/workflows/ci.yml)
+
 A Prime Video-inspired streaming web application built using Django. The application provides user authentication, content management, movie and TV show browsing, search, watchlists, ratings, watch history, video playback, and an administration panel.
 
 ## Features
@@ -168,8 +170,8 @@ A unique constraint prevents a user from creating multiple ratings for the same 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd primevideo
+git clone https://github.com/damnsunnyy/amazon-prime-video-clone.git
+cd amazon-prime-video-clone
 ```
 
 ### 2. Create a virtual environment
@@ -196,9 +198,9 @@ pip install -r requirements.txt
 
 ## Environment Configuration
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root by copying `.env.example`.
 
-Use `.env.example` as the template.
+Set a unique `DJANGO_SECRET_KEY` of at least 50 characters. In production, set `DEBUG=False` and an explicit `ALLOWED_HOSTS` list. Production startup rejects a missing or short secret key.
 
 Example:
 
@@ -217,6 +219,19 @@ ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com
 ```
 
 Do not commit the `.env` file to GitHub.
+
+## Quality checks
+
+Run the same checks used by GitHub Actions:
+
+```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test
+python manage.py collectstatic --noinput
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for development and deployment requirements.
 
 ## Database Setup
 
