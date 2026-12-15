@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a focused streaming catalog improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Discovery and search
+        - Watchlist and history
+        - Playback
+        - Account experience
+        - Admin and content management
+    validations:
+      required: true
