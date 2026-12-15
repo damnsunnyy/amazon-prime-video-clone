@@ -22,7 +22,7 @@
 <div class="movie-grid">
 {% for movie in continue_watching %}
 <a href="{% url 'watch_movie' movie.slug %}" class="movie-card">
-<img src="{{ movie.poster.url }}" alt="{{ movie.title }}"><div class="movie-overlay">{{ movie.title }}</div>
+{% include "partials/poster.html" with title=movie.title poster=movie.poster %}<div class="movie-overlay">{{ movie.title }}</div>
 </a>
 {% endfor %}
 </div>
@@ -35,7 +35,7 @@
 <div class="movie-grid">
 {% for movie in watchlist %}
 <a href="{{ movie.get_absolute_url }}" class="movie-card">
-<img src="{{ movie.poster.url }}" alt="{{ movie.title }}"><div class="movie-overlay">{{ movie.title }}</div>
+{% include "partials/poster.html" with title=movie.title poster=movie.poster %}<div class="movie-overlay">{{ movie.title }}</div>
 </a>
 {% endfor %}
 </div>
@@ -47,7 +47,7 @@
 <div class="movie-grid">
 {% for movie in movies %}
 <a href="{{ movie.get_absolute_url }}" class="movie-card">
-<img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+{% include "partials/poster.html" with title=movie.title poster=movie.poster %}
 <div class="movie-overlay"><strong>{{ movie.title }}</strong><span>{{ movie.release_year }}</span></div>
 </a>
 {% empty %}<p>No movies available yet. Add content through the admin panel.</p>{% endfor %}
@@ -59,7 +59,7 @@
 <div class="movie-grid">
 {% for movie in series %}
 <a href="{{ movie.get_absolute_url }}" class="movie-card">
-<img src="{{ movie.poster.url }}" alt="{{ movie.title }}"><div class="movie-overlay">{{ movie.title }}</div>
+{% include "partials/poster.html" with title=movie.title poster=movie.poster %}<div class="movie-overlay">{{ movie.title }}</div>
 </a>
 {% empty %}<p>No TV shows available yet.</p>{% endfor %}
 </div>
