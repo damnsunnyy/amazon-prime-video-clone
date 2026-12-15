@@ -1,0 +1,5 @@
+{% if poster %}
+<img src="{{ poster.url }}" alt="{{ title }} poster" loading="lazy">
+{% else %}
+<div class="poster-placeholder" role="img" aria-label="{{ title }} poster unavailable"><span>POSTER<br>UNAVAILABLE</span></div>
+{% endif %}
