@@ -28,7 +28,7 @@
 <h2>You may also like</h2>
 <div class="movie-grid">
 {% for related in related_movies %}
-<a href="{{ related.get_absolute_url }}" class="movie-card"><img src="{{ related.poster.url }}" alt="{{ related.title }}"><div class="movie-overlay">{{ related.title }}</div></a>
+<a href="{{ related.get_absolute_url }}" class="movie-card">{% include "partials/poster.html" with title=related.title poster=related.poster %}<div class="movie-overlay">{{ related.title }}</div></a>
 {% empty %}<p>No related titles yet.</p>{% endfor %}
 </div>
 </section>
