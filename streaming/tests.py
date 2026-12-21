@@ -37,3 +37,26 @@ class StreamingTests(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(Watchlist.objects.filter(user=self.user, movie=self.movie).exists())
+
+
+    def test_search_paginates_results_and_keeps_query(self):
+        for index in range(25):
+            Movie.objects.create(
+                title=f"Test Movie {index:02d}",
+                slug=f"test-movie-{index:02d}",
+                description="A searchable test title.",
+                content_type="MOVIE",
+                release_year=2026,
+                age_rating="13+",
+            )
+        response = self.client.get(reverse("search"), {"q": "Test", "page": 2})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["query"], "Test")
+        self.assertEqual(len(response.context["results"]), 2)
+        self.assertTrue(response.context["page_obj"].has_previous())
+        self.assertEqual(response.context["page_obj"].number, 2)
+
+    def test_search_invalid_page_falls_back_to_first_page(self):
+        response = self.client.get(reverse("search"), {"q": "Test", "page": "not-a-number"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["page_obj"].number, 1)
