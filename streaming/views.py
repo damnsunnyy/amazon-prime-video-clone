@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Avg
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import RegisterForm
@@ -100,7 +101,7 @@ def rate_movie(request, slug):
     return redirect(movie.get_absolute_url())
 
 def search(request):
-    query = request.GET.get("q", "").strip()
+    query = request.GET.get("q", "").strip()[:120]
     results = Movie.objects.filter(is_active=True).prefetch_related("genres")
     if query:
         results = results.filter(
@@ -108,4 +109,10 @@ def search(request):
             | Q(description__icontains=query)
             | Q(genres__name__icontains=query)
         ).distinct()
-    return render(request, "search.html", {"query": query, "results": results})
+    ordered_results = results.order_by("-created_at", "-pk")
+    page_obj = Paginator(ordered_results, 24).get_page(request.GET.get("page"))
+    return render(request, "search.html", {
+        "query": query,
+        "results": page_obj.object_list,
+        "page_obj": page_obj,
+    })
